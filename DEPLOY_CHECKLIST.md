@@ -79,8 +79,8 @@
 ## 6단계: 공개 전 점검 · 방문 분석 · 검색 등록 · 최종 확인
 
 - [x] 공개 전 보안 점검 (비밀 키 노출 0건, RLS 활성화, `textContent` 안전 렌더링, `cards.image_url` 버킷 URL 제한, 회원가입 개인정보 안내 문구 `signup-note` 추가)
-- [ ] Microsoft Clarity 프로젝트 생성 및 추적 코드 삽입
-  - [ ] `[사용자]` 추적 차단이 없는 일반 브라우저(Chrome/Edge 등)로 배포 사이트 1회 접속해 수집 확인
+- [x] Microsoft Clarity 프로젝트 생성 (`zvf89tuvwz`) 및 추적 코드·안내 문구 삽입 완료
+  - [ ] `[사용자]` 추적 차단이 없는 일반 브라우저(Chrome/Edge 등)로 배포 사이트(`https://moa.exelsior-kim.com`) 1회 접속해 수집 확인
 - [ ] Google 서치콘솔 등록 (`URL 접두어` 방식, `google-site-verification` 메타 태그 추가 및 소유권 확인)
 - [ ] 전체 서비스 최종 점검 (배포 주소, GitHub, Cloudflare, Supabase, Clarity, 서치콘솔)
 - [ ] DB 들여다보기 (Table Editor `cards`, Storage `card-images`, 네트워크/WebSocket 흐름 확인)
