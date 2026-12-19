@@ -1,0 +1,15 @@
+# 모아보드(MOA BOARD) robots.txt
+User-agent: *
+Allow: /
+Disallow: /login.html
+Disallow: /dashboard.html
+Disallow: /board.html
+
+# 네이버 검색봇(Yeti)
+User-agent: Yeti
+Allow: /
+Disallow: /login.html
+Disallow: /dashboard.html
+Disallow: /board.html
+
+Sitemap: https://moa.exelsior-kim.com/sitemap.xml
