@@ -92,3 +92,14 @@ create policy "card_images_insert_public"
   on storage.objects for insert
   to anon, authenticated
   with check (bucket_id = 'card-images');
+
+-- 6. Restrict card image_url to this project's card-images bucket only
+alter table public.cards
+  drop constraint if exists cards_image_url_storage_only;
+
+alter table public.cards
+  add constraint cards_image_url_storage_only
+  check (
+    image_url is null
+    or image_url like 'https://iwakkshesndzhnnrxwbk.supabase.co/storage/v1/object/public/card-images/%'
+  );

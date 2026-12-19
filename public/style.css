@@ -400,3 +400,12 @@ textarea.input { height: auto; min-height: 128px; padding: 12px 14px; line-heigh
 }
 .create textarea.input { min-height: 96px; }
 .dash .empty { padding-bottom: 48px; }
+
+/* 회원가입 개인정보 안내 (광고 차단기 회피를 위해 signup-note 사용) */
+.signup-note {
+  margin: 12px 0 0;
+  font-size: 0.82rem;
+  color: var(--muted, #6b7280);
+  text-align: center;
+  line-height: 1.5;
+}

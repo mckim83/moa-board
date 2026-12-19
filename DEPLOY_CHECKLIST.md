@@ -14,7 +14,7 @@
 - [x] `moa-board` 프로젝트 로컬 폴더 준비 (`e:\Exelsior\projects\web-app\moa-board`)
 - [x] Windows 필수 도구 확인 및 설치 (`git`, `gh`, `node`, `npm`, `wrangler`)
 - [x] 주요 사이트 로그인 확인: GitHub (`mckim83`), Supabase (`mckim83's Org`), Microsoft Clarity, Google Search Console (`mckim83@gmail.com`)
-- [ ] `[사용자]` Cloudflare (`https://dash.cloudflare.com/login`) 로그인 완료
+- [x] `[사용자]` Cloudflare (`https://dash.cloudflare.com`) 로그인 완료 (`Mckim83@gmail.com's Account`)
 
 ### 0단계 기본 결정 (확정 필요)
 - [ ] `[사용자]` 아래 6가지 기본 설정 확정
@@ -56,28 +56,29 @@
 
 ---
 
-## 4단계: GitHub 업로드 · Cloudflare Workers 배포
+## 4단계: GitHub 업로드 · Cloudflare 도메인 구매 · Workers 배포
 
 - [x] 앱 파일 6개만 `public/` 폴더로 정리하고 배포 설정 파일(`wrangler.jsonc`, `.gitignore`) 구성
-- [ ] Git 커밋 및 GitHub 저장소에 푸시
-- [ ] Cloudflare Workers + GitHub 연동 및 첫 배포 실행 (무료 `workers.dev` 주소 사용 — 내 도메인 없음)
-  - [ ] `[사용자]` Cloudflare 로그인 / GitHub-Cloudflare 연동 시 본인 확인(Confirm access)
-- [ ] 배포 주소(`workers.dev`) 접속 및 HTTPS 동작 확인
+- [x] Git 커밋 및 GitHub 저장소에 푸시 (`mckim83/moa-board` `main`, 커밋 `e4df6f6`)
+- [x] `[사용자]` Cloudflare 로그인 및 도메인 구매 (`exelsior-kim.com`)
+- [x] Cloudflare Workers + GitHub 연동 및 첫 배포 실행 (`https://moa-board.mckim83.workers.dev/`)
+  - [x] `[사용자]` GitHub-Cloudflare 연동 시 본인 확인(Confirm access)
+- [x] 서브도메인 결정 및 Cloudflare Workers에 내 도메인(`https://moa.exelsior-kim.com/`) 연결 + HTTPS 확인 (`git push` 자동 빌드 `#ae0b5446` 성공 포함)
 
 ---
 
 ## 5단계: 실제 주소 연동 · 실시간/사진 검증 · 자동 배포 확인
 
-- [ ] Supabase `URL Configuration`에서 `Site URL`을 실제 배포 주소로 변경, `Redirect URLs`에 `https://<배포주소>/**` 추가
-- [ ] `[사용자]` 실제 배포 주소 로그인 화면에서 직접 로그인
-- [ ] 실제 배포 주소에서 공유 링크 접속(다른 사용자/모바일 폭) → 사진·글 카드 실시간 반영 및 주인 삭제 권한 검증
-- [ ] `public/` 수정 후 `git push`로 Cloudflare 자동 재배포 동작 확인
+- [x] Supabase `URL Configuration`에서 `Site URL`을 실제 배포 주소(`https://moa.exelsior-kim.com`)로 변경, `Redirect URLs`에 `https://moa.exelsior-kim.com/**` 추가 (`http://localhost:8000/**` 유지)
+- [x] `[사용자]` 실제 배포 주소 로그인 화면에서 직접 로그인 및 검증 완료
+- [x] 실제 배포 주소에서 공유 링크 접속 → 사진·글 카드 실시간 반영 및 주인 삭제 권한 검증 완료
+- [x] `public/` 수정 후 `git push`로 Cloudflare 자동 재배포 동작 확인 (`#ae0b5446`)
 
 ---
 
 ## 6단계: 공개 전 점검 · 방문 분석 · 검색 등록 · 최종 확인
 
-- [ ] 공개 전 보안 점검 (비밀 키 노출 0건, RLS 활성화, `textContent` 안전 렌더링, 사진 URL 제한, 회원가입 개인정보 안내 문구 추가)
+- [x] 공개 전 보안 점검 (비밀 키 노출 0건, RLS 활성화, `textContent` 안전 렌더링, `cards.image_url` 버킷 URL 제한, 회원가입 개인정보 안내 문구 `signup-note` 추가)
 - [ ] Microsoft Clarity 프로젝트 생성 및 추적 코드 삽입
   - [ ] `[사용자]` 추적 차단이 없는 일반 브라우저(Chrome/Edge 등)로 배포 사이트 1회 접속해 수집 확인
 - [ ] Google 서치콘솔 등록 (`URL 접두어` 방식, `google-site-verification` 메타 태그 추가 및 소유권 확인)
